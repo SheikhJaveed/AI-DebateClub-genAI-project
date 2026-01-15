@@ -51,77 +51,132 @@ git clone https://github.com/yourusername/ai-debate-club.git
 cd ai-debate-club
 ```
 
-## 2. Backend Setup
+
+## 2️⃣ Backend Setup
 
 ### 📦 Step 1: Environment Setup
-Navigate to the backend folder and set up the virtual environment.
 
 ```bash
 cd backend
 python -m venv venv
-
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-
-pip install -r requirements.txt
-🔑 Step 2: Configure Environment Variables
-Create a .env file inside the backend/ folder:
 ```
 
-GOOGLE_API_KEY=your_google_gemini_api_key_here
-📂 Step 3: Dataset Setup (Crucial)
-Download the IBM Debater® – Claim Sentences Search dataset from Kaggle.
+**Activate the virtual environment**
 
-Locate the file q_mc_train.csv (or similar main dataset).
+Windows:
+```bash
+venv\Scripts\activate
+```
+
+Mac / Linux:
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### 🔑 Step 2: Configure Environment Variables
+
+Create a `.env` file inside `backend/` and add:
+
+```env
+GOOGLE_API_KEY=your_google_gemini_api_key_here
+```
+
+---
+
+### 📂 Step 3: Dataset Setup (Crucial)
+
+Download **IBM Debater® – Claim Sentences Search Dataset** from Kaggle.
+
+Find:
+```
+q_mc_train.csv
+```
 
 Rename it to:
-
-Copy code
+```
 debate_data.csv
-Place it at:
+```
 
-bash
-Copy code
+Place it here:
+```bash
 backend/data/debate_data.csv
-🧠 Step 4: Ingest Data (Build the Brain)
-Run this script once to process the dataset and create the Vector DB.
+```
 
-bash
-Copy code
+---
+
+### 🧠 Step 4: Ingest Data (Build the Brain)
+
+Run once:
+```bash
 python rag_engine.py
-You should see:
+```
 
-powershell
-Copy code
+Expected output:
+```text
 ✅ Data Ingested Successfully!
-▶️ Step 5: Start Backend Server
-Start the FastAPI backend:
+```
 
-bash
-Copy code
+---
+
+### ▶️ Step 5: Start Backend Server
+
+```bash
 python main.py
+```
+
 Backend runs at:
-
-arduino
-Copy code
+```
 http://localhost:8000
-3. Frontend Setup
-Open a new terminal window:
+```
 
-bash
-Copy code
+---
+
+## 🎨 Frontend Setup
+
+Open a new terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
-Frontend runs at:
+```
 
-arduino
-Copy code
+Frontend runs at:
+```
 http://localhost:5173
-🎮 How to Use the System
-Open: http://localhost:5173
+```
+
+---
+
+## 🎮 How to Use the System
+
+Open:
+```
+http://localhost:5173
+```
+
+Enter a topic like:
+```
+Should violent video games be banned?
+```
+
+Click **Start Debate**
+
+Flow:
+- Moderator introduces the round
+- Click **Next Turn**
+- Debater A (Pro) — Male, serious
+- Debater B (Con) — Female, energetic
+- Judge updates scoreboard
+- After 3 rounds → Final Verdict
+
 
 Enter a topic. Example:
 “Should violent video games be banned?”
@@ -141,9 +196,7 @@ Judge evaluates and updates scoreboard
 After 3 rounds → Final Verdict is shown.
 
 🏗️ System Architecture
-mermaid
-Copy code
-graph TD
+```
     User[User Input] --> Frontend[React UI]
     Frontend -->|API Call| FastAPI[Backend Server]
     FastAPI --> Manager[Debate Manager (State Machine)]
@@ -158,6 +211,7 @@ graph TD
     
     Agent --> Manager
     Manager --> Frontend
+```
 🌟 Why This Project Is Unique (Add to Report/Resume)
 ✔ Beyond Basic Chatbots
 Implements Agentic Workflows — multiple personas (Pro, Con, Moderator, Judge).
